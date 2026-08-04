@@ -1,0 +1,158 @@
+[gd_scene load_steps=11 format=3 uid="uid://7brg4da5j1y"]
+
+[ext_resource type="Script" path="res://main_menu.gd" id="1_h07cy"]
+[ext_resource type="FontFile" uid="uid://d02eu6fbwq6jv" path="res://fonts/xolonium/xolonium-fonts-4.1/ttf/Xolonium-Regular.ttf" id="2_ldrf6"]
+[ext_resource type="Texture2D" uid="uid://dr106lag7d1ur" path="res://fonts/xolonium/xolonium-fonts-4.1/ttf/berzerker.png" id="4_v1i0s"]
+[ext_resource type="Texture2D" uid="uid://bw17spos0sbq3" path="res://fonts/xolonium/xolonium-fonts-4.1/ttf/ninjatrans.png" id="5_m0wjt"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xurha"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.1, 0.1, 0.1, 0.3)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nw5vg"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(1, 1, 1, 0.75)
+draw_center = false
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+expand_margin_left = 2.0
+expand_margin_top = 2.0
+expand_margin_right = 2.0
+expand_margin_bottom = 2.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_su488"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.225, 0.225, 0.225, 0.6)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gkwj5"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_w4ago"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0, 0, 0, 0.6)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+
+[sub_resource type="Theme" id="Theme_prcj8"]
+default_font = ExtResource("2_ldrf6")
+default_font_size = 40
+Button/colors/font_color = Color(0.875, 0.875, 0.875, 1)
+Button/colors/font_disabled_color = Color(0.875, 0.875, 0.875, 0.5)
+Button/colors/font_focus_color = Color(0.95, 0.95, 0.95, 1)
+Button/colors/font_hover_color = Color(0.95, 0.95, 0.95, 1)
+Button/colors/font_hover_pressed_color = Color(1, 1, 1, 1)
+Button/colors/font_outline_color = Color(1, 1, 1, 1)
+Button/colors/font_pressed_color = Color(1, 1, 1, 1)
+Button/colors/icon_disabled_color = Color(1, 1, 1, 0.4)
+Button/colors/icon_focus_color = Color(1, 1, 1, 1)
+Button/colors/icon_hover_color = Color(1, 1, 1, 1)
+Button/colors/icon_hover_pressed_color = Color(1, 1, 1, 1)
+Button/colors/icon_normal_color = Color(1, 1, 1, 1)
+Button/colors/icon_pressed_color = Color(1, 1, 1, 1)
+Button/constants/h_separation = 4
+Button/constants/icon_max_width = 0
+Button/constants/outline_size = 0
+Button/styles/disabled = SubResource("StyleBoxFlat_xurha")
+Button/styles/focus = SubResource("StyleBoxFlat_nw5vg")
+Button/styles/hover = SubResource("StyleBoxFlat_su488")
+Button/styles/normal = SubResource("StyleBoxFlat_gkwj5")
+Button/styles/pressed = SubResource("StyleBoxFlat_w4ago")
+
+[node name="MainMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1152.0
+offset_bottom = 648.0
+script = ExtResource("1_h07cy")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+layout_mode = 0
+offset_left = -533.0
+offset_top = -256.0
+offset_right = 2280.0
+offset_bottom = 1196.0
+color = Color(0.443137, 0, 0, 1)
+
+[node name="MarginContainer" type="MarginContainer" parent="ColorRect"]
+layout_mode = 1
+anchors_preset = -1
+offset_left = 609.0
+offset_top = 372.0
+offset_right = 1214.0
+offset_bottom = 681.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ColorRect/MarginContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="ColorRect/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_ldrf6")
+theme_override_font_sizes/font_size = 80
+text = "Horizon Killers"
+
+[node name="Versus" type="Button" parent="ColorRect/MarginContainer/VBoxContainer"]
+use_parent_material = true
+layout_mode = 2
+theme = SubResource("Theme_prcj8")
+text = "Versus"
+
+[node name="Practice" type="Button" parent="ColorRect/MarginContainer/VBoxContainer"]
+use_parent_material = true
+layout_mode = 2
+theme = SubResource("Theme_prcj8")
+text = "Practice"
+
+[node name="Settings" type="Button" parent="ColorRect/MarginContainer/VBoxContainer"]
+use_parent_material = true
+layout_mode = 2
+theme = SubResource("Theme_prcj8")
+text = "Settings"
+
+[node name="Exit" type="Button" parent="ColorRect/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme = SubResource("Theme_prcj8")
+text = "Exit"
+
+[node name="Bezerker" type="Sprite2D" parent="ColorRect/MarginContainer/VBoxContainer"]
+position = Vector2(832.8, 149.4)
+scale = Vector2(0.182, 0.202)
+texture = ExtResource("4_v1i0s")
+
+[node name="Ninjatrans" type="Sprite2D" parent="ColorRect/MarginContainer/VBoxContainer"]
+position = Vector2(676.8, 257.4)
+scale = Vector2(0.221, 0.215)
+texture = ExtResource("5_m0wjt")
+
+[connection signal="pressed" from="ColorRect/MarginContainer/VBoxContainer/Exit" to="." method="_on_exit_pressed"]

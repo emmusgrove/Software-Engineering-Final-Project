@@ -1,0 +1,9 @@
+res://node_2d.tscn
+res://main_menu.gd
+res://Settings.gd
+res://pause_menu.tscn
+res://main_menu.tscn
+res://settings.tscn
+res://input_button.tscn
+res://pause_menu.gd
+res://Facing.gd

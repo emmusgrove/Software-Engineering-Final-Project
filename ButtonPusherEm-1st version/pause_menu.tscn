@@ -1,0 +1,95 @@
+[gd_scene load_steps=9 format=3 uid="uid://c0k02ylb4wopl"]
+
+[ext_resource type="Script" path="res://pause_menu.gd" id="1_jqn4e"]
+[ext_resource type="Shader" path="res://pause_menu.gdshader" id="2_5b0y8"]
+[ext_resource type="FontFile" uid="uid://d02eu6fbwq6jv" path="res://fonts/xolonium/xolonium-fonts-4.1/ttf/Xolonium-Regular.ttf" id="3_vm4qv"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ni1d3"]
+shader = ExtResource("2_5b0y8")
+shader_parameter/amount = 3.034
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ymrhi"]
+content_margin_top = 0.0
+bg_color = Color(0.172549, 0.172549, 0.317647, 1)
+border_width_bottom = 2
+border_color = Color(0.0705882, 0.0745098, 0.14902, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+shadow_color = Color(1, 1, 1, 0.6)
+shadow_size = 2
+shadow_offset = Vector2(2.08165e-12, 2.08165e-12)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_g042r"]
+content_margin_top = 0.0
+bg_color = Color(0.27451, 0.27451, 0.47451, 1)
+border_width_bottom = 2
+border_color = Color(0.0705882, 0.0745098, 0.14902, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+shadow_color = Color(1, 1, 1, 0.6)
+shadow_size = 2
+shadow_offset = Vector2(2.08165e-12, 2.08165e-12)
+
+[sub_resource type="Theme" id="Theme_tjt4x"]
+default_font = ExtResource("3_vm4qv")
+default_font_size = 30
+Button/styles/disabled = SubResource("StyleBoxFlat_ymrhi")
+Button/styles/focus = SubResource("StyleBoxFlat_ymrhi")
+Button/styles/hover = SubResource("StyleBoxFlat_g042r")
+Button/styles/normal = SubResource("StyleBoxFlat_ymrhi")
+Button/styles/pressed = SubResource("StyleBoxFlat_ymrhi")
+
+[sub_resource type="Theme" id="Theme_kvi0a"]
+default_font = ExtResource("3_vm4qv")
+default_font_size = 30
+Button/styles/disabled = SubResource("StyleBoxFlat_ymrhi")
+Button/styles/focus = SubResource("StyleBoxFlat_ymrhi")
+Button/styles/hover = SubResource("StyleBoxFlat_g042r")
+Button/styles/normal = SubResource("StyleBoxFlat_ymrhi")
+Button/styles/pressed = SubResource("StyleBoxFlat_ymrhi")
+
+[node name="PauseMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_jqn4e")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+material = SubResource("ShaderMaterial_ni1d3")
+layout_mode = 2
+offset_left = -204.0
+offset_top = -93.0
+offset_right = 1330.0
+offset_bottom = 787.0
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 0
+offset_left = 290.0
+offset_top = 240.0
+offset_right = 590.0
+offset_bottom = 390.0
+scale = Vector2(2, 2)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer"]
+layout_mode = 2
+
+[node name="Resume" type="Button" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme = SubResource("Theme_tjt4x")
+text = "Resume"
+
+[node name="Quit" type="Button" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme = SubResource("Theme_kvi0a")
+text = "Quit
+"
+
+[connection signal="pressed" from="MarginContainer/VBoxContainer/Resume" to="." method="_on_resume_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/Quit" to="." method="_on_quit_pressed"]

@@ -1,0 +1,102 @@
+[gd_scene load_steps=7 format=3 uid="uid://kop2ceai1hl5"]
+
+[ext_resource type="Theme" uid="uid://c7aqd5l7aybr4" path="res://trans2.tres" id="1_8sv1g"]
+[ext_resource type="Script" path="res://main_menu.gd" id="1_a8t3d"]
+[ext_resource type="FontFile" uid="uid://d02eu6fbwq6jv" path="res://fonts/xolonium/xolonium-fonts-4.1/ttf/Xolonium-Regular.ttf" id="2_k2qu7"]
+[ext_resource type="Texture2D" uid="uid://dr106lag7d1ur" path="res://fonts/xolonium/xolonium-fonts-4.1/ttf/berzerker.png" id="3_qrykt"]
+[ext_resource type="Texture2D" uid="uid://bw17spos0sbq3" path="res://fonts/xolonium/xolonium-fonts-4.1/ttf/ninjatrans.png" id="4_q64yq"]
+
+[sub_resource type="Theme" id="Theme_kr5ne"]
+
+[node name="MainMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_a8t3d")
+metadata/_edit_use_anchors_ = true
+
+[node name="Control" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -583.0
+offset_top = -325.0
+offset_right = 583.0
+offset_bottom = 325.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="Control"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -1344.0
+offset_top = -676.0
+offset_right = 1469.0
+offset_bottom = 776.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.443137, 0, 0, 1)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Control"]
+layout_mode = 1
+anchors_preset = -1
+offset_left = 111.2
+offset_top = 111.6
+offset_right = 716.2
+offset_bottom = 420.6
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="Control/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme = SubResource("Theme_kr5ne")
+theme_override_fonts/font = ExtResource("2_k2qu7")
+theme_override_font_sizes/font_size = 80
+text = "Horizon Killers"
+
+[node name="Play1" type="Button" parent="Control/VBoxContainer"]
+use_parent_material = true
+layout_mode = 2
+theme = ExtResource("1_8sv1g")
+text = "Versus"
+
+[node name="Play2" type="Button" parent="Control/VBoxContainer"]
+layout_mode = 2
+theme = ExtResource("1_8sv1g")
+text = "Practice"
+
+[node name="Settings" type="Button" parent="Control/VBoxContainer"]
+layout_mode = 2
+theme = ExtResource("1_8sv1g")
+text = "Settings"
+
+[node name="Exit" type="Button" parent="Control/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 8
+theme = ExtResource("1_8sv1g")
+text = "Exit"
+
+[node name="Berzerker" type="Sprite2D" parent="Control/VBoxContainer"]
+position = Vector2(832.8, 149.4)
+scale = Vector2(0.181627, 0.201887)
+texture = ExtResource("3_qrykt")
+
+[node name="Ninjatrans" type="Sprite2D" parent="Control/VBoxContainer"]
+position = Vector2(676.8, 257.4)
+scale = Vector2(0.220781, 0.215244)
+texture = ExtResource("4_q64yq")
+
+[connection signal="pressed" from="Control/VBoxContainer/Play1" to="." method="_on_play_1_pressed"]
+[connection signal="pressed" from="Control/VBoxContainer/Play2" to="." method="_on_play_2_pressed"]
+[connection signal="pressed" from="Control/VBoxContainer/Settings" to="." method="_on_settings_pressed"]
+[connection signal="pressed" from="Control/VBoxContainer/Exit" to="." method="_on_exit_pressed"]
